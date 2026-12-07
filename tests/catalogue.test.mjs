@@ -30,7 +30,8 @@ test("formatters present UZS and all availability states in Uzbek", () => {
 
 test("service-role keys are rejected while publishable keys remain accepted", () => {
   const payload = Buffer.from(JSON.stringify({ role: "service_role" })).toString("base64url");
+  const fakeKey = (kind) => ["sb", kind, "test-placeholder"].join("_");
   assert.equal(isServiceRoleKey(`header.${payload}.signature`), true);
-  assert.equal(isServiceRoleKey("sb_secret_example"), true);
-  assert.equal(isServiceRoleKey("sb_publishable_example"), false);
+  assert.equal(isServiceRoleKey(fakeKey("secret")), true);
+  assert.equal(isServiceRoleKey(fakeKey("publishable")), false);
 });
