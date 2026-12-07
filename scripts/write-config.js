@@ -2,11 +2,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const supabaseUrl = (process.env.SUPABASE_URL || "").trim();
-const supabaseAnonKey = (process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "").trim();
-const storeSlug = (process.env.SUPABASE_STORE_SLUG || "pilot-store").trim();
+const supabaseAnonKey = (process.env.SUPABASE_ANON_KEY || "").trim();
+const storeSlug = (process.env.SUPABASE_STORE_SLUG || "").trim();
 
 if (!supabaseUrl || !supabaseAnonKey || !storeSlug) {
-  throw new Error("Set SUPABASE_URL, SUPABASE_ANON_KEY (or SUPABASE_PUBLISHABLE_KEY), and SUPABASE_STORE_SLUG.");
+  throw new Error("Set SUPABASE_URL, SUPABASE_ANON_KEY, and SUPABASE_STORE_SLUG.");
 }
 if (supabaseAnonKey.startsWith("sb_secret_")) {
   throw new Error("A secret Supabase key was provided. Configure only the public anon/publishable key.");

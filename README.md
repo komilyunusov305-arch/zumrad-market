@@ -80,7 +80,7 @@ To let the same user edit store description/address/phone, also assign that Auth
 
 Requirements: Python 3.10+ for a static server; Node.js 18+ to run the included JavaScript tests and Netlify configuration generator.
 
-1. From the project root, confirm `website\config.json` uses the correct store slug (`pilot-store` by default), or generate it from environment variables. It may contain only the Supabase URL, public anon/publishable key, and store slug. Never put a service-role key in the website.
+1. Set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_STORE_SLUG` in your environment, then run `node scripts/write-config.js` from the project root. The generated `website\config.json` is ignored by Git. Use only a public anon/publishable key; never put a service-role key in the website.
 2. Run:
 
    ```powershell
@@ -166,7 +166,7 @@ No Supabase project credentials or configured email/SMS providers are included i
 ## Netlify
 
 1. Import the project with its root as the base directory.
-2. Configure `SUPABASE_URL`, `SUPABASE_ANON_KEY` (or `SUPABASE_PUBLISHABLE_KEY`), and `SUPABASE_STORE_SLUG` as Netlify environment variables.
+2. Configure `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_STORE_SLUG` as Netlify environment variables.
 3. `netlify.toml` runs `node scripts/write-config.js` and publishes `website/`. The script rejects service-role/secret keys.
 4. Add the production site URL to Supabase Auth’s allowed redirect URLs and configure email/SMS providers before enabling customer registration.
 5. Confirm the store owner has approved the public store information before publishing.
