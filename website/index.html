@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" id="theme-color" content="#f5f4ed">
+  <meta name="description" content="Zumrad Market — kundalik mahsulotlar katalogi.">
+  <title>Zumrad Market — yaqin xaridlar</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    const systemPrefersDark = () =>
+      typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let initialTheme = systemPrefersDark() ? "dark" : "light";
+    try {
+      const savedTheme = localStorage.getItem("zumrad-market-theme");
+      initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : initialTheme;
+    } catch (error) {
+      console.warn("Theme preference could not be read from local storage.", error);
+    }
+    document.documentElement.dataset.theme = initialTheme;
+    const themeColorMeta = document.querySelector("#theme-color");
+    if (themeColorMeta) themeColorMeta.content = initialTheme === "dark" ? "#101510" : "#f5f4ed";
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="demo-banner" id="demo-banner" role="status" hidden>
+    <span class="demo-dot" aria-hidden="true"></span>
+    <span id="demo-banner-text">Namuna rejimi — bu haqiqiy do‘kon yoki narxlar emas</span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Zumrad Market bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M15 18c.7-7.2 4.2-11 9-11s8.3 3.8 9 11" stroke="var(--basket-handle)" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M8.5 18h31l-4.1 21H12.6L8.5 18Z" fill="var(--basket-fill)"/>
+            <path d="M26 19h13.5l-4.1 20H26V19Z" fill="var(--basket-shadow)"/>
+            <path d="M8.5 18h31" stroke="var(--basket-highlight)" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="m16 22 1.7 12M24 22v12m8-12-1.7 12" stroke="var(--basket-highlight)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12.6 39h22.8" stroke="var(--basket-handle)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name"><span class="brand-primary">ZUMRAD</span><span class="brand-secondary">MARKET</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="#catalogue">Katalog</a>
+        <a href="#loyalty">Sodiqlik kartasi</a>
+        <a href="#about-store">Do‘kon haqida</a>
+      </nav>
+      <a class="header-location" href="#about-store">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 8.3c0 4.1-6 9-6 9s-6-4.9-6-9a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2"/></svg>
+        <span id="header-store-label">Zumrad Market</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MAHALLIY XARIDLAR, OSONROQ</p>
+        <h1 id="hero-title">Yaxshi tanlov.<br><em>Yaqiningizda.</em></h1>
+        <p class="hero-description">Kundalik mahsulotlarni ko‘ring, narxlarni solishtiring va xaridingizni ishonch bilan rejalashtiring.</p>
+        <a class="button button-dark" href="#catalogue">Katalogni ko‘rish <span aria-hidden="true">↘</span></a>
+        <div class="hero-note">
+          <span class="hero-note-icon" aria-hidden="true">✳</span>
+          <span>Mahsulot va narxlar do‘kon tomonidan yangilanadi</span>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Yangi sabzavotlar tasvirlangan namuna">
+        <div class="hero-art-wash"></div>
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="" fetchpriority="high">
+        <span class="hero-art-label"><span class="hero-art-spark">✳</span> HAR KUNGI YANGILIK</span>
+        <span class="hero-art-caption">Yaqiningizdagi tanlov</span>
+      </div>
+      <div class="hero-bottomline"><span>YANGI · OSON · YAQIN</span></div>
+    </section>
+
+    <section class="catalogue-section" id="catalogue">
+      <div class="page-width">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> XARIDNI BOSHLANG</p>
+            <h2>Do‘kon katalogi<span class="heading-period">.</span></h2>
+          </div>
+          <p class="section-intro">Kerakli mahsulotni toping va asosiy ma’lumotlarni bir joyda ko‘ring.</p>
+        </div>
+
+        <div class="catalogue-toolbar">
+          <label class="search-box" for="product-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg>
+            <input id="product-search" type="search" placeholder="Mahsulot qidirish..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <label class="sort-control" for="sort-products">
+            <span>Tartiblash</span>
+            <select id="sort-products">
+              <option value="featured">Tavsiya etilgan</option>
+              <option value="price-asc">Narx: arzonidan</option>
+              <option value="price-desc">Narx: qimmatidan</option>
+              <option value="name">Nomi bo‘yicha</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="category-row">
+          <div class="category-list" id="category-list" role="group" aria-label="Mahsulot kategoriyalari"></div>
+          <div class="category-actions">
+            <button class="refresh-button" id="refresh-catalogue" type="button">Yangilash <span aria-hidden="true">↻</span></button>
+            <span class="product-count" id="product-count" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="catalogue-notice" id="catalogue-notice" role="status" hidden></div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        <button class="load-more-button" id="load-more" type="button" hidden>Ko‘proq ko‘rsatish</button>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-state-icon" aria-hidden="true">⌕</span>
+          <h3>Mahsulot topilmadi</h3>
+          <p>Boshqa so‘z bilan qidiring yoki boshqa kategoriyani tanlang.</p>
+          <button class="text-button" id="clear-filters" type="button">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="loyalty-section" id="loyalty" aria-labelledby="loyalty-title">
+      <div class="page-width">
+        <div class="section-heading loyalty-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> ZUMRAD SODIQLIK KARTASI</p>
+            <h2 id="loyalty-title">Har xaridga muhr<span class="heading-period">.</span></h2>
+          </div>
+          <p class="section-intro">200 000 so‘m yoki undan yuqori tasdiqlangan xarid uchun bitta muhr. 10 ta muhrga Pepsi 1.5L yoki Fanta 1.5L mukofot.</p>
+        </div>
+
+        <div class="loyalty-signed-out" id="loyalty-signed-out">
+          <div>
+            <h3>Raqamli kartangizni oching</h3>
+            <p>Ro‘yxatdan o‘ting yoki hisobingizga kiring. Muhrlar muddatsiz saqlanadi.</p>
+          </div>
+          <button class="button button-dark" id="open-customer-account" type="button">Kirish / Ro‘yxatdan o‘tish <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="loyalty-dashboard" id="loyalty-dashboard" hidden>
+          <div class="loyalty-dashboard-top">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> SHAXSIY KABINET</p>
+              <h3>Salom, <span id="customer-name-label"></span></h3>
+              <p class="loyalty-contact" id="customer-contact-label"></p>
+            </div>
+            <button class="admin-secondary-button" id="customer-signout" type="button">Hisobdan chiqish</button>
+          </div>
+
+          <div class="loyalty-dashboard-grid">
+            <article class="loyalty-card">
+              <div class="loyalty-card-top">
+                <div>
+                  <span class="loyalty-card-kicker">ZUMRAD MARKET</span>
+                  <h4>Raqamli muhr kartasi</h4>
+                </div>
+                <div class="loyalty-balance"><strong id="stamp-balance">0</strong><span>muhr</span></div>
+              </div>
+              <div class="stamp-grid" id="stamp-grid" role="img" aria-label="10 ta muhrli sodiqlik kartasi"></div>
+              <p class="stamp-progress" id="stamp-progress"></p>
+              <div class="loyalty-card-bottom">
+                <div>
+                  <span class="loyalty-card-kicker">MIJOZ KODI</span>
+                  <strong id="loyalty-public-code"></strong>
+                </div>
+                <div class="loyalty-qr" id="loyalty-qr" aria-label="Mijoz QR kodi"></div>
+              </div>
+            </article>
+
+            <div class="loyalty-reward-panel">
+              <p class="eyebrow"><span class="eyebrow-line"></span> MUKOFOT</p>
+              <h3>10 ta muhrni mukofotga almashtiring</h3>
+              <p>Pepsi 1.5L yoki Fanta 1.5L ni tanlang. Muhrlar mukofot topshirilgandagina yechiladi.</p>
+              <form id="reward-request-form" class="loyalty-reward-form">
+                <label for="reward-choice">Mukofotingiz</label>
+                <select id="reward-choice" name="reward" required>
+                  <option value="pepsi_1_5l">Pepsi 1.5L</option>
+                  <option value="fanta_1_5l">Fanta 1.5L</option>
+                </select>
+                <button class="button button-dark" id="request-reward" type="submit">Mukofotni so‘rash</button>
+              </form>
+              <p class="loyalty-feedback" id="customer-loyalty-feedback" role="status" aria-live="polite"></p>
+              <form id="customer-profile-form" class="customer-profile-form">
+                <label for="customer-name-input">Ismingiz</label>
+                <div class="customer-profile-row">
+                  <input id="customer-name-input" name="full_name" type="text" maxlength="100" required>
+                  <button class="admin-secondary-button" type="submit">Ismni saqlash</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="loyalty-history-grid">
+            <section class="loyalty-history-panel" aria-labelledby="purchase-history-title">
+              <h3 id="purchase-history-title">Xaridlar</h3>
+              <div class="loyalty-history-list" id="customer-purchase-history"></div>
+            </section>
+            <section class="loyalty-history-panel" aria-labelledby="stamp-history-title">
+              <h3 id="stamp-history-title">Muhrlar tarixi</h3>
+              <div class="loyalty-history-list" id="customer-stamp-history"></div>
+            </section>
+            <section class="loyalty-history-panel" aria-labelledby="reward-history-title">
+              <h3 id="reward-history-title">Mukofotlar tarixi</h3>
+              <div class="loyalty-history-list" id="customer-reward-history"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="store-section page-width" id="about-store">
+      <div class="store-card">
+        <div class="store-card-main">
+          <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> YAQININGIZDAGI DO‘KON</p>
+          <h2 id="store-name">Zumrad Market</h2>
+          <p class="store-description" id="store-description">Do‘kon tavsifi kiritilmagan.</p>
+          <div class="store-meta">
+            <div class="store-meta-item">
+              <span class="meta-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M16 8.3c0 4.1-6 9-6 9s-6-4.9-6-9a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2"/></svg>
+              </span>
+              <span><small>MANZIL</small><strong id="store-address">Manzil kiritilmagan</strong></span>
+            </div>
+            <div class="store-meta-item">
+              <span class="meta-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M6.2 3.5 8.6 6l-1.5 2a12 12 0 0 0 4.9 4.9l2-1.5 2.5 2.4-.8 2.6c-.2.5-.7.8-1.2.7C8 15.9 4.1 12 2.9 5.5c-.1-.5.2-1 .7-1.2l2.6-.8Z"/></svg>
+              </span>
+              <span><small>TELEFON</small><strong id="store-phone">Telefon kiritilmagan</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="store-card-aside">
+          <span class="store-aside-mark" aria-hidden="true">Z<span>.</span></span>
+          <p>O‘zingizga yaqin.<br>Har kuni qulay.</p>
+          <span class="store-aside-caption">ZUMRAD MARKET · MAHALLIY KATALOG</span>
+        </div>
+      </div>
+      <p class="store-footnote">Narx va mavjudlik vaqt o‘tishi bilan o‘zgarishi mumkin. Xarid oldidan do‘kon bilan tasdiqlang.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <a class="brand brand-footer" href="#" aria-label="Zumrad Market bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M15 18c.7-7.2 4.2-11 9-11s8.3 3.8 9 11" stroke="var(--basket-handle)" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M8.5 18h31l-4.1 21H12.6L8.5 18Z" fill="var(--basket-fill)"/>
+            <path d="M26 19h13.5l-4.1 20H26V19Z" fill="var(--basket-shadow)"/>
+            <path d="M8.5 18h31" stroke="var(--basket-highlight)" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="m16 22 1.7 12M24 22v12m8-12-1.7 12" stroke="var(--basket-highlight)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12.6 39h22.8" stroke="var(--basket-handle)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name"><span class="brand-primary">ZUMRAD</span><span class="brand-secondary">MARKET</span></span>
+      </a>
+      <span class="footer-copy">Yaqin atrofdagi xaridlar uchun sodda katalog.</span>
+      <button class="footer-admin" id="open-admin" type="button">Admin kirish</button>
+      <a class="footer-top" href="#">Yuqoriga ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Yopish">×</button>
+    <div class="dialog-content" id="dialog-content"></div>
+  </dialog>
+
+  <dialog class="admin-dialog" id="admin-dialog" aria-labelledby="admin-title">
+    <button class="admin-dialog-close" id="admin-dialog-close" type="button" aria-label="Yopish">×</button>
+    <div class="admin-dialog-content">
+      <p class="eyebrow"><span class="eyebrow-line"></span> DO‘KON BOSHQARUVI</p>
+      <h2 id="admin-title">Zumrad Market</h2>
+      <p class="admin-intro">Faqat vakolatli administrator do‘kon ma’lumotlarini yangilashi mumkin.</p>
+      <form class="admin-form" id="admin-login-form">
+        <label for="admin-email">Elektron pochta</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        <label for="admin-password">Parol</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-dark" type="submit">Xavfsiz kirish <span aria-hidden="true">→</span></button>
+      </form>
+      <form class="admin-form" id="store-edit-form" hidden>
+        <label for="edit-store-description">Do‘kon tavsifi</label>
+        <textarea id="edit-store-description" name="description" rows="3" maxlength="500" placeholder="Do‘kon tavsifi kiritilmagan"></textarea>
+        <label for="edit-store-address">Manzil</label>
+        <input id="edit-store-address" name="address" type="text" maxlength="240" placeholder="Manzil kiritilmagan">
+        <label for="edit-store-phone">Telefon raqami</label>
+        <input id="edit-store-phone" name="phone" type="tel" maxlength="40" placeholder="Telefon kiritilmagan">
+        <div class="admin-actions">
+          <button class="button button-dark" type="submit">O‘zgarishlarni saqlash</button>
+          <button class="admin-secondary-button" id="admin-signout" type="button">Chiqish</button>
+        </div>
+      </form>
+      <section class="loyalty-admin-panel" id="loyalty-admin-panel" hidden aria-labelledby="loyalty-admin-title">
+        <div class="loyalty-admin-heading">
+          <div>
+            <h3 id="loyalty-admin-title">Sodiqlik boshqaruvi</h3>
+            <p id="loyalty-admin-role"></p>
+          </div>
+          <button class="admin-secondary-button" id="refresh-loyalty-admin" type="button">Yangilash</button>
+        </div>
+        <form class="admin-form purchase-intake-form" id="purchase-intake-form">
+          <h4>Xaridni qayd etish</h4>
+          <label for="purchase-customer-identifier">Mijoz telefoni yoki QR kodi</label>
+          <input id="purchase-customer-identifier" name="customer_identifier" type="text" required autocomplete="off" placeholder="+998... yoki ZUMRAD:...">
+          <label for="purchase-amount">Xarid summasi (so‘m)</label>
+          <input id="purchase-amount" name="amount_uzs" type="number" min="1" max="9007199254740991" step="1" required>
+          <label for="purchase-reference">Chek / tranzaksiya raqami</label>
+          <input id="purchase-reference" name="receipt_reference" type="text" maxlength="120" required>
+          <button class="button button-dark" type="submit">Kutilayotgan xaridni yaratish</button>
+        </form>
+        <p class="loyalty-admin-feedback" id="loyalty-admin-feedback" role="status" aria-live="polite"></p>
+
+        <form class="customer-search-form" id="customer-search-form">
+          <label for="customer-search-query">Mijozni telefon yoki email orqali qidirish</label>
+          <div class="customer-profile-row">
+            <input id="customer-search-query" type="search" minlength="2" required>
+            <button class="admin-secondary-button" type="submit">Qidirish</button>
+          </div>
+        </form>
+        <div class="customer-search-results" id="customer-search-results"></div>
+        <section class="admin-customer-history" id="admin-customer-history" hidden aria-live="polite"></section>
+
+        <section class="loyalty-admin-queue">
+          <h4>Kutilayotgan xaridlar</h4>
+          <div class="loyalty-history-list" id="pending-purchases"></div>
+        </section>
+        <section class="loyalty-admin-queue">
+          <h4>Mukofot so‘rovlari</h4>
+          <div class="loyalty-history-list" id="pending-rewards"></div>
+        </section>
+        <section class="loyalty-admin-queue">
+          <h4>Amallar jurnali</h4>
+          <div class="loyalty-history-list" id="loyalty-audit-log"></div>
+        </section>
+      </section>
+      <p class="admin-feedback" id="admin-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog class="customer-dialog" id="customer-dialog" aria-labelledby="customer-auth-title">
+    <button class="admin-dialog-close" id="customer-dialog-close" type="button" aria-label="Yopish">×</button>
+    <div class="admin-dialog-content">
+      <p class="eyebrow"><span class="eyebrow-line"></span> ZUMRAD SODIQLIK KARTASI</p>
+      <h2 id="customer-auth-title">Hisobingiz</h2>
+      <p class="admin-intro">Email tasdiqlash yoki SMS kod orqali xavfsiz ro‘yxatdan o‘ting va kiring.</p>
+      <div class="customer-auth-tabs" role="group" aria-label="Kirish usulini tanlang">
+        <button type="button" data-customer-auth-mode="login" aria-pressed="true">Email orqali kirish</button>
+        <button type="button" data-customer-auth-mode="register" aria-pressed="false">Email ro‘yxatdan o‘tish</button>
+        <button type="button" data-customer-auth-mode="phone" aria-pressed="false">Telefon / SMS</button>
+      </div>
+      <form class="admin-form customer-auth-form" id="customer-email-login-form">
+        <label for="customer-login-email">Tasdiqlangan email</label>
+        <input id="customer-login-email" type="email" autocomplete="email" required>
+        <label for="customer-login-password">Parol</label>
+        <input id="customer-login-password" type="password" autocomplete="current-password" required>
+        <button class="button button-dark" type="submit">Kirish</button>
+      </form>
+      <form class="admin-form customer-auth-form" id="customer-email-register-form" hidden>
+        <label for="customer-register-name">Ism</label>
+        <input id="customer-register-name" type="text" maxlength="100" autocomplete="name" required>
+        <label for="customer-register-email">Email</label>
+        <input id="customer-register-email" type="email" autocomplete="email" required>
+        <label for="customer-register-password">Parol (kamida 8 belgi)</label>
+        <input id="customer-register-password" type="password" minlength="8" autocomplete="new-password" required>
+        <button class="button button-dark" type="submit">Hisob yaratish</button>
+      </form>
+      <form class="admin-form customer-auth-form" id="customer-phone-form" hidden>
+        <label for="phone-auth-intent">Telefon maqsadi</label>
+        <select id="phone-auth-intent">
+          <option value="register">Yangi hisob yaratish</option>
+          <option value="login">Mavjud hisobga kirish</option>
+        </select>
+        <label for="phone-register-name">Ism (ro‘yxatdan o‘tish uchun)</label>
+        <input id="phone-register-name" type="text" maxlength="100" autocomplete="name">
+        <label for="phone-auth-number">Telefon raqami (xalqaro format, masalan +998...)</label>
+        <input id="phone-auth-number" type="tel" autocomplete="tel" required placeholder="+998901234567">
+        <div id="phone-code-fields" hidden>
+          <label for="phone-auth-code">SMS tasdiqlash kodi</label>
+          <input id="phone-auth-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12">
+          <button class="admin-secondary-button" id="resend-phone-code" type="button">Kodni qayta yuborish</button>
+        </div>
+        <button class="button button-dark" id="phone-auth-submit" type="submit">SMS kod yuborish</button>
+      </form>
+      <p class="customer-auth-feedback" id="customer-auth-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous" defer></script>
+</body>
+</html>
