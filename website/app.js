@@ -1207,12 +1207,20 @@ function configureAdminManagement() {
 }
 
 async function loadConfig() {
+  const configUrl = new URL("./config.json", import.meta.url);
+  let response;
   try {
-    const response = await fetch("./config.json", { cache: "no-store" });
-    if (!response.ok) return null;
+    response = await fetch(configUrl, { cache: "no-store" });
+  } catch (error) {
+    throw new Error(`Supabase config.json so‘rovi bajarilmadi: ${error.message}`);
+  }
+  if (!response.ok) {
+    throw new Error(`Supabase config.json yuklanmadi (HTTP ${response.status}; ${configUrl.pathname}).`);
+  }
+  try {
     return await response.json();
-  } catch {
-    return null;
+  } catch (error) {
+    throw new Error(`Supabase config.json JSON formati noto‘g‘ri: ${error.message}`);
   }
 }
 
@@ -1275,23 +1283,27 @@ async function initialize() {
   });
   configureSearchKeyboard();
 
-  const config = await loadConfig();
-  const hasConfig = Boolean(config && (config.supabaseUrl || config.supabaseAnonKey || config.storeSlug));
-  if (hasConfig) {
+  let config = null;
+  let configLoadError = null;
+  try {
+    config = await loadConfig();
+  } catch (error) {
+    configLoadError = error;
+  }
+
+  if (configLoadError) {
+    demoMode = true;
+    products = demoProducts;
+    categories = [...new Set(demoProducts.map((product) => product.category))];
+    setStore(null);
+    updateBanner("Supabase sozlamalarini yuklab bo‘lmadi.", true);
+    showNotice(`${configLoadError.message} Namuna ma’lumotlari ko‘rsatilmoqda; administrator kirishi sozlanmagan.`, true);
+  } else if (config) {
     try {
       if (!validateConfig(config)) throw new Error("Supabase sozlamalari to‘liq emas. config.json faylini tekshiring.");
       publicConfig = config;
-      const liveData = await loadFromSupabase(config);
-      currentStore = liveData.store;
-      products = liveData.products;
-      categories = liveData.categories;
-      setStore(currentStore);
       customerAuth = new SupabaseCustomerAuth(config);
       updateBanner("");
-      showNotice(!currentStore
-        ? "Do‘kon topilmadi yoki katalog hali ommaga ochilmagan."
-        : products.length ? "" : "Bu do‘konda hozircha ommaga ko‘rinadigan faol mahsulot yo‘q.");
-      if (currentStore) await restoreCustomerSession();
     } catch (error) {
       publicConfig = null;
       customerAuth = null;
@@ -1299,8 +1311,29 @@ async function initialize() {
       categories = [];
       currentStore = null;
       setStore(null);
-      updateBanner("Supabase katalogini yuklab bo‘lmadi.", true);
-      showNotice(`${error.message} Sayt namuna mahsulotlari ko‘rsatmaydi; sozlamalarni yoki internet aloqasini tekshiring.`, true);
+      updateBanner("Supabase sozlamalari yaroqsiz.", true);
+      showNotice(`${error.message} Sayt namuna mahsulotlari ko‘rsatmaydi.`, true);
+    }
+
+    if (publicConfig) {
+      try {
+        const liveData = await loadFromSupabase(config);
+        currentStore = liveData.store;
+        products = liveData.products;
+        categories = liveData.categories;
+        setStore(currentStore);
+        showNotice(!currentStore
+          ? "Do‘kon topilmadi yoki katalog hali ommaga ochilmagan."
+          : products.length ? "" : "Bu do‘konda hozircha ommaga ko‘rinadigan faol mahsulot yo‘q.");
+        if (currentStore) await restoreCustomerSession();
+      } catch (error) {
+        products = [];
+        categories = [];
+        currentStore = null;
+        setStore(null);
+        updateBanner("Supabase katalogini yuklab bo‘lmadi.", true);
+        showNotice(`${error.message} Katalog yuklanmadi; Supabase Auth sozlamalari saqlanib qoldi.`, true);
+      }
     }
   } else {
     demoMode = true;
